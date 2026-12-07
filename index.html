@@ -288,6 +288,149 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
     }
+
+    .button-defense {
+      background: var(--lime);
+      color: var(--forest);
+      border-color: #9ab56d;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .button-defense:hover { background: #e6f4bf; }
+    .button-defense[hidden], .defense [hidden] { display: none !important; }
+    body:has(.defense[open]) { overflow: hidden; }
+
+    .defense {
+      width: min(calc(100% - 2rem), 48rem);
+      max-height: calc(100dvh - 2rem);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid #aebfac;
+      border-radius: 1rem;
+      background: #fbfcf8;
+      color: var(--ink);
+      box-shadow: 0 1.2rem 4rem #13261b42;
+    }
+    .defense::backdrop { background: #14251dc2; }
+    .defense-header, .defense-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .85rem clamp(1rem, 3vw, 1.8rem);
+      background: #eff3ea;
+    }
+    .defense-header { position: sticky; z-index: 1; top: 0; border-bottom: 1px solid var(--line); }
+    .defense-footer { border-top: 1px solid var(--line); }
+    .defense-header h2 { font-size: 1rem; letter-spacing: -.02em; }
+    .defense-close {
+      min-height: 2.65rem;
+      padding: .45rem .72rem;
+      border: 1px solid #91a28e;
+      border-radius: .4rem;
+      background: #fbfcf8;
+      color: var(--forest);
+      font: 700 .88rem/1.3 Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+    .defense-close:hover { background: var(--mint); }
+    .defense button:focus-visible, .button-defense:focus-visible {
+      outline: 3px solid #477f5c;
+      outline-offset: 4px;
+    }
+
+    .defense-content { padding: clamp(1.05rem, 3vw, 1.8rem); }
+    .defense-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      margin-bottom: 1.1rem;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .defense-bars { display: flex; gap: .3rem; width: min(32%, 8rem); }
+    .defense-bars span { flex: 1; height: .26rem; border-radius: 10px; background: #d3ded0; }
+    .defense-bars span.is-complete { background: #597b50; }
+    .defense-bars span.is-current { background: var(--forest); }
+    .defense-slide h3 {
+      max-width: 22ch;
+      margin-bottom: .65rem;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .defense-slide h3:focus { outline: none; }
+    .defense-slide p { color: var(--muted); line-height: 1.49; }
+    .defense-purpose {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 1.15rem;
+      align-items: center;
+    }
+    .defense-visual { margin: 0; }
+    .defense-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; border-radius: .6rem; }
+    .defense-features {
+      display: grid;
+      gap: .55rem;
+      margin: .95rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .defense-features li {
+      display: grid;
+      grid-template-columns: minmax(9.5rem, .57fr) minmax(0, 1fr);
+      gap: .15rem 1rem;
+      padding: .57rem .75rem;
+      border-radius: .4rem;
+      background: #edf2e8;
+      color: var(--muted);
+    }
+    .defense-features strong { color: var(--forest); }
+    .defense-example {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: .9rem 1.15rem;
+      margin-top: .9rem;
+      align-items: start;
+    }
+    .defense-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .defense-options legend { margin-bottom: .55rem; font-weight: 700; }
+    .defense-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .defense-choice { position: relative; }
+    .defense-choice input { position: absolute; width: 1px; height: 1px; top: 50%; left: 50%; opacity: 0; }
+    .defense-choice label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .4rem .63rem;
+      border: 1px solid #9cad98;
+      border-radius: .4rem;
+      color: var(--forest);
+      background: #f5f7f1;
+      font-size: .93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .defense-choice input:checked + label { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .defense-choice input:focus-visible + label { outline: 3px solid #477f5c; outline-offset: 3px; }
+    .defense-recipe { min-height: 6.3rem; padding: .8rem 1rem; border-radius: .55rem; background: #e8efdf; }
+    .defense-recipe strong { display: block; line-height: 1.2; margin-bottom: .32rem; font-size: 1.09rem; color: var(--forest); }
+    .defense-source { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .55rem; color: var(--forest); font-size: .92rem; font-weight: 700; text-underline-offset: .23em; }
+    .defense-footer .button { min-height: 2.75rem; cursor: pointer; font-family: inherit; }
+    .defense-footer .button:disabled { opacity: .46; cursor: default; background: transparent; }
+    .defense-footer [data-next] { min-width: 7rem; }
+    @media (max-width: 37rem) {
+      .defense { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+      .defense-purpose, .defense-example, .defense-features li { grid-template-columns: 1fr; }
+      .defense-purpose { gap: .72rem; }
+      .defense-visual img { aspect-ratio: 2.1; max-height: 9.5rem; }
+      .defense-content { padding-block: .9rem; }
+      .defense-progress { margin-bottom: .8rem; }
+    }
   </style>
 </head>
 <body id="top">
@@ -310,6 +453,7 @@
         <div class="actions">
           <a class="button button-primary" href="#project">Смотреть проект</a>
           <a class="button button-outline" href="#about">Обо мне</a>
+          <button type="button" class="button button-defense" id="defense-open" aria-haspopup="dialog" hidden>Режим защиты</button>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -388,5 +532,133 @@
     <p>Артем Онищенко</p>
     <a href="#top">Наверх</a>
   </footer>
+  <dialog class="defense" id="defense" aria-labelledby="defense-heading">
+    <div class="defense-header">
+      <h2 id="defense-heading">Режим защиты</h2>
+      <form method="dialog">
+        <button class="defense-close" type="submit">Закрыть</button>
+      </form>
+    </div>
+
+    <div class="defense-content">
+      <div class="defense-progress">
+        <span id="defense-step" aria-live="polite">Задача · 1 из 3</span>
+        <div class="defense-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+
+      <section class="defense-slide" data-defense-slide>
+        <div class="defense-purpose">
+          <div>
+            <h3 tabindex="-1">Зачем нужен «Вкус здоровья»</h3>
+            <p>Когда планируешь питание, хочется сразу понять, что приготовить и сколько времени это займёт. «Вкус здоровья» собирает рецепты, расчёт калорий и планирование рациона в одном месте.</p>
+          </div>
+          <figure class="defense-visual" data-defense-photo></figure>
+        </div>
+      </section>
+
+      <section class="defense-slide" data-defense-slide hidden>
+        <h3 tabindex="-1">Как устроен проект</h3>
+        <p>Страницы свёрстаны на HTML и CSS, а JavaScript отвечает за интерактивные функции.</p>
+        <ul class="defense-features">
+          <li><strong>Калькулятор</strong><span>Рассчитывает ИМТ и дневную норму калорий.</span></li>
+          <li><strong>Конструктор рациона</strong><span>Составляет меню и список покупок.</span></li>
+          <li><strong>Каталог рецептов</strong><span>Помогает найти блюдо по названию, продукту или приёму пищи.</span></li>
+        </ul>
+      </section>
+
+      <section class="defense-slide" data-defense-slide hidden>
+        <h3 tabindex="-1">Подбираем рецепт</h3>
+        <p>Выбери, сколько времени есть на готовку. Ниже появится один подходящий рецепт из каталога.</p>
+        <div class="defense-example">
+          <fieldset class="defense-options">
+            <legend>Время на готовку</legend>
+            <div class="defense-choices">
+              <div class="defense-choice"><input type="radio" name="defense-time" id="defense-15" value="15" checked><label for="defense-15">До 15 мин</label></div>
+              <div class="defense-choice"><input type="radio" name="defense-time" id="defense-30" value="30"><label for="defense-30">До 30 мин</label></div>
+              <div class="defense-choice"><input type="radio" name="defense-time" id="defense-45" value="45"><label for="defense-45">До 45 мин</label></div>
+            </div>
+          </fieldset>
+          <div class="defense-recipe" role="status" aria-atomic="true">
+            <strong data-recipe-name></strong>
+            <p data-recipe-detail></p>
+          </div>
+        </div>
+        <a class="defense-source" href="https://vkus-zdorovya.github.io/recipes.html" target="_blank" rel="noopener">Открыть каталог рецептов</a>
+      </section>
+    </div>
+
+    <div class="defense-footer">
+      <button class="button button-outline" type="button" data-prev disabled>Назад</button>
+      <button class="button button-primary" type="button" data-next>Дальше</button>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const openButton = document.getElementById('defense-open');
+      const dialog = document.getElementById('defense');
+      if (typeof dialog.showModal !== 'function') return;
+
+      const slides = [...dialog.querySelectorAll('[data-defense-slide]')];
+      const labels = ['Задача', 'Как устроен проект', 'Живой пример'];
+      const bars = [...dialog.querySelectorAll('.defense-bars span')];
+      const stepLabel = document.getElementById('defense-step');
+      const previous = dialog.querySelector('[data-prev]');
+      const next = dialog.querySelector('[data-next]');
+      const options = dialog.querySelector('.defense-options');
+      const recipeName = dialog.querySelector('[data-recipe-name]');
+      const recipeDetail = dialog.querySelector('[data-recipe-detail]');
+      const photo = document.querySelector('.project-cover img').cloneNode();
+      photo.loading = 'eager';
+      dialog.querySelector('[data-defense-photo]').append(photo);
+
+      const recipes = [{"title": "Чечевичный суп", "minutes": 40, "meal": "Обед"}, {"title": "Гречка с курицей и салатом", "minutes": 30, "meal": "Обед"}, {"title": "Омлет с брокколи и сыром", "minutes": 15, "meal": "Завтрак"}];
+      let activeStep = 0;
+
+      function showRecipe() {
+        const checked = options.querySelector('input:checked');
+        const recipe = recipes.find(candidate => candidate.minutes <= Number(checked.value));
+        recipeName.textContent = recipe.title;
+        recipeDetail.textContent = recipe.minutes + ' мин · ' + recipe.meal;
+      }
+
+      function showStep(index) {
+        activeStep = index;
+        slides.forEach((slide, position) => { slide.hidden = position !== index; });
+        bars.forEach((bar, position) => {
+          bar.classList.toggle('is-complete', position < index);
+          bar.classList.toggle('is-current', position === index);
+        });
+        stepLabel.textContent = labels[index] + ' · ' + (index + 1) + ' из ' + slides.length;
+        previous.disabled = index === 0;
+        next.textContent = index === slides.length - 1 ? 'Завершить' : 'Дальше';
+        dialog.scrollTop = 0;
+        slides[index].querySelector('h3').focus({ preventScroll: true });
+      }
+
+      openButton.addEventListener('click', () => {
+        options.querySelector('input').checked = true;
+        showRecipe();
+        dialog.showModal();
+        showStep(0);
+      });
+      previous.addEventListener('click', () => { if (activeStep > 0) showStep(activeStep - 1); });
+      next.addEventListener('click', () => {
+        if (activeStep === slides.length - 1) dialog.close();
+        else showStep(activeStep + 1);
+      });
+      options.addEventListener('change', showRecipe);
+      dialog.addEventListener('close', () => openButton.focus({ preventScroll: true }));
+      dialog.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || options.contains(event.target)) return;
+        const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!direction) return;
+        event.preventDefault();
+        const target = activeStep + direction;
+        if (target >= 0 && target < slides.length) showStep(target);
+      });
+
+      openButton.hidden = false;
+    })();
+  </script>
 </body>
 </html>
