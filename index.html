@@ -459,11 +459,8 @@ function freeStep(dt){
  p.angle+=p.turn*Math.min(1.66,.68+velocity*.16)*Math.sign(p.speed||1)*dt;
  const line=Math.round(p.angle/(Math.PI/2))*Math.PI/2;
  if(!steer&&Math.abs(line-p.angle)<.48){
-   // После поворота плавно выравниваем машину вдоль ближайшей улицы.
+   // Выравниваем только направление. Полосу выбирает водитель.
    p.angle+=(line-p.angle)*(1-Math.exp(-8*dt));
-   const axis=Math.abs(Math.sin(line))<.5?'x':'z';
-   const correction=Math.round(p[axis]/64)*64-p[axis];
-   if(Math.abs(correction)<8)p[axis]+=correction*(1-Math.exp(-velocity*.092*dt));
  }
  const X=p.x-Math.sin(p.angle)*p.speed*dt,Z=p.z-Math.cos(p.angle)*p.speed*dt;
  if(onRoad(X,Z)){p.x=X;p.z=Z}
