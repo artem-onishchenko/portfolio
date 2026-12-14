@@ -1,0 +1,116 @@
+/* Приборы и управление во время поездки */
+.hud,.hud button,#keys,.tools{display:flex;align-items:center}
+.hud{justify-content:space-between}
+#objective,#meter,#guide{font:700 13px/1.4 'SFMono-Regular','Courier New',monospace;text-transform:uppercase;letter-spacing:.14em}
+#play{touch-action:none;user-select:none;background:linear-gradient(#050817a6,transparent 25%,transparent 72%,#030414a8);--g:clamp(14px,3vw,42px)}
+.hud{position:absolute;inset:var(--g) var(--g) auto;z-index:3}
+.hud button,#dismiss{display:grid;place-items:center;height:45px;min-width:45px;border-radius:12px}
+#leave{display:flex;padding:0 15px;gap:10px;font-size:14px}
+.tools{gap:9px}
+#mission{position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 6px black}
+#objective{font-size:12px;color:var(--cyan);display:block}
+#score{font-size:26px;font-variant-numeric:tabular-nums}
+#guide,#flash{position:absolute;top:calc(var(--g) + 71px);left:50%;transform:translateX(-50%);padding:8px 16px;background:#060a1edb;border:1px solid var(--edge);border-radius:24px;letter-spacing:.04em;font-size:14px;text-align:center;white-space:nowrap;z-index:2}
+#flash{top:26%;font-size:24px;color:var(--cyan)}
+#flash:empty,#guide:empty{display:none}
+#map,#meter,#keys,#touch{position:absolute;bottom:var(--g);z-index:2}
+#map{left:var(--g);width:clamp(142px,14vw,200px);border:1px solid var(--edge);background:#070c1eeb;border-radius:18px}
+#meter{right:var(--g);text-align:right;color:var(--cyan)}
+#meter b{font:italic 800 50px/1 Manrope;letter-spacing:-.07em;color:white}
+#meter div{margin-top:12px;width:144px;height:5px;transform:skew(-20deg);background:#ffffff33}
+#bar{display:block;background:var(--cyan);height:100%;box-shadow:0 0 12px #00e3ff}
+#keys{left:50%;transform:translateX(-50%);font-size:13px;gap:5px;white-space:nowrap}
+kbd{padding:4px 8px;background:#05091bbf;border:1px solid #ffffff73;border-radius:6px}
+kbd:nth-child(4),#keys em{margin-right:9px}
+#touch{display:none}
+.marker{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#050a1fe8;border:1px solid var(--cyan);color:var(--cyan);font-size:14px;border-radius:8px;padding:5px 12px;text-align:center;pointer-events:none}
+.marker:after{content:'';position:absolute;bottom:-10px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:var(--cyan)}
+@media(max-width:800px),(pointer:coarse){
+ #keys{display:none}
+ #touch{display:flex;gap:8px;left:var(--g);right:var(--g);bottom:max(15px,env(safe-area-inset-bottom))}
+ #touch button{width:clamp(56px,16vw,84px);height:60px;font-size:27px;border-radius:15px;touch-action:none}
+ #touch button:nth-child(4){margin-left:auto}
+ #touch button:last-child{background:var(--cyan);color:#070c1e}
+ #touch button:active{background:#fff;color:#050519}
+ #map,#meter{bottom:92px}
+ #map{width:112px}
+ #meter b{font-size:34px}
+ #meter div{width:98px}
+ #objective{font-size:10px}
+ #score{font-size:21px}
+ .hud button{min-width:38px;height:38px}
+ #leave{padding:0 9px}
+ #leave span{display:none}
+ .tools{gap:5px}
+ #mission{left:40%}
+ #guide{top:calc(var(--g) + 56px);font-size:12px}
+}
+#progress{position:absolute;top:0;left:0;width:100%;height:5px;background:#ffffff20}
+#progress div{height:100%}
+#score.urgent{color:#ff587d}
+#play.impact:before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 15vmin #ff244488;pointer-events:none}
+#play.impact #flash{color:#ff8194}
+.racing #flash{top:36%}
+.racing #guide{font:700 14px Manrope,sans-serif;letter-spacing:0;text-transform:none}
+#touch button:last-child:active{background:#fff;box-shadow:0 0 30px #4df6ff70}
+@media(max-width:600px){#flash{font-size:20px}}
+.racing #flash.pickup{color:#ffda50}
+.racing #guide{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;word-spacing:3px;font-variant-numeric:tabular-nums}
+.racing #guide::before{content:'★';display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid #fff3a4;font:900 14px/1 Arial;color:#af5600;background:linear-gradient(140deg,#fff899,#ffc323 60%,#ff8b16);box-shadow:0 0 12px #ffae234f}
+#progress div{background:#ffcf37;box-shadow:0 0 12px #ffab20}
+.racing #flash.pickup{background:none;border:0;text-shadow:0 2px 6px #000;font-size:30px}
+@media(max-width:600px){.racing #guide{font-size:14px;padding:6px 12px}}
+@media(max-height:550px) and (orientation:landscape){.racing #guide{top:66px;left:50%;font-size:12px;padding:4px 10px}.racing #flash{top:40%}}
+/* Карта, состояние дороги и занос */
+#play{--map-size:clamp(142px,14vw,200px);--base:var(--g)}
+#map{width:var(--map-size);bottom:var(--base);box-shadow:0 8px 26px #0005}
+#conditions{
+ position:absolute;bottom:calc(var(--base) + var(--map-size) + 10px);left:var(--g);
+ display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;
+ padding:6px 12px;border:1px solid var(--edge);background:#070c1ecf;border-radius:9px
+}
+#conditions svg{color:var(--cyan)}
+#mission{background:linear-gradient(115deg,#05091ee6,#0b0f23ba);border:1px solid var(--edge);border-radius:14px;padding:8px 22px;line-height:1.15}
+#score{font-weight:800;letter-spacing:.015em}
+#guide{top:calc(var(--g) + 76px)}
+#meter{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;text-shadow:0 2px 6px #050819}
+#meter div{grid-column:1/-1;justify-self:end;mask-image:repeating-linear-gradient(90deg,black 0 10px,transparent 10px 12px)}
+#slide{display:none;position:absolute;right:0;bottom:calc(100% + 10px);font:italic 800 17px Manrope;letter-spacing:.08em;color:#ffdd5b}
+.drift #slide{display:block}
+.drift #bar{background:#ffcf37}
+#cameraMode[aria-pressed=true],kbd.pressed{background:var(--cyan);color:#070c1e}
+#touch button[data-key=Brake]{position:absolute;right:0;bottom:70px;font-size:14px;font-weight:800;width:90px;height:46px;color:#ffdf72;background:#171221df;border-color:#ffc944aa}
+#touch button[data-key=Brake]:active{background:#ffdf72;color:#171221}
+@media(max-width:800px),(pointer:coarse){
+ #play{--base:calc(max(15px,env(safe-area-inset-bottom)) + 74px);--map-size:110px}
+ #meter{bottom:calc(var(--base) + 58px);font-size:11px}
+ #mission{padding:5px 10px;left:39%}
+ #objective{font-size:9px;letter-spacing:.05em}
+ #guide{top:calc(var(--g) + 56px);max-width:96vw;white-space:normal}
+ #conditions{font-size:11px;padding:4px 8px}
+ .hud button{min-width:35px;height:36px;border-radius:10px}
+ #touch button{width:clamp(52px,18vw,84px)}
+}
+@media(max-width:360px){
+ .hud button{min-width:32px;height:34px}
+ #leave{padding:0 6px}
+ #mission{padding:4px 6px}
+ #score{font-size:18px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #play{--g:12px;--map-size:86px}
+ #conditions{bottom:auto;top:18px;left:calc(var(--g) + 64px)}
+ #guide{top:72px;font-size:11px;max-width:52vw}
+ #mission{left:50%}
+ #meter{top:62px;bottom:auto}
+ #slide{top:calc(100% + 3px);bottom:auto}
+ #flash{top:38%}
+}
+@media(max-width:385px){
+ #mission{left:37%}
+ #objective{font-size:8px}
+}
+@media(min-width:801px) and (max-width:920px) and (pointer:fine){
+ #keys{gap:4px;font-size:12px}
+ kbd{padding-inline:6px}
+}
